@@ -1,0 +1,395 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14"><meta name="description" content="Behauptungen selbst prüfen lernen: Prüf-Kompass, Tricks-Lexikon, Checkliste und Übungen.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}</style>
+<title>Faktencheck-Kompass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, calm and clear
+   IDEA a compass: four directions = four checks, the needle points to what you have not checked yet
+   PICTURE the live compass dial whose quarters fill as you tick off checks
+   COLOUR Kompass Dark: near-black ground, light ink, blue/green/red/gold per direction, teal brand
+   TYPE JetBrains Mono headings + Inter text
+   LAYOUT input on top, then compass beside verdict, then 2x2 bento tiles; phone stacks in that order */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fa,#0a0e14);--sf:light-dark(#ffffff,#111822);--sf2:light-dark(#eef2f7,#16202c);--line:light-dark(#d8e0ea,#223041);--ink:light-dark(#0d1520,#e7edf4);--mut:light-dark(#526073,#8d9db2);--brand:light-dark(#0f8f80,#2dd4bf);--blue:light-dark(#1f5fd6,#5b95ff);--green:light-dark(#137a3a,#34d17a);--red:light-dark(#c62828,#ff6464);--gold:light-dark(#9a6200,#f5b83d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em;line-height:1.15;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px}
+nav a.on{background:var(--sf2);color:var(--ink)}
+.theme{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.theme button{background:none;border:0;color:var(--mut);padding:7px 10px;font:600 13px Inter,sans-serif;cursor:pointer}
+.theme button.on{background:var(--sf2);color:var(--ink)}
+main{padding-block:28px 64px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:20px}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
+h2{font-size:22px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+.lead{color:var(--mut);margin:8px 0 20px;max-width:62ch}
+textarea{width:100%;min-height:96px;resize:vertical;background:var(--sf2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:16px/1.5 Inter,sans-serif}
+textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{background:var(--brand);color:#04201c;border:0;border-radius:12px;padding:12px 20px;font:700 16px Inter,sans-serif;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.ghost{background:var(--sf2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.ghost:hover{border-color:var(--brand)}
+.note{font-size:14px;color:var(--mut)}
+.shot{position:relative;display:flex;gap:12px;align-items:center;margin-top:12px;padding:14px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mut);cursor:pointer}
+.shot:hover,#drop.over .shot{border-color:var(--brand);color:var(--brand)}
+.shot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.shot.full{border-style:solid;cursor:default;color:var(--ink)}
+.shot img{width:72px;height:72px;object-fit:cover;border-radius:8px;flex:none}
+.shot.full .note{flex:1;overflow-wrap:anywhere}
+.read{margin:0;font-size:14px}
+.read summary{cursor:pointer;color:var(--mut);font-weight:600}
+.read p{white-space:pre-wrap;background:var(--sf2);border-radius:10px;padding:10px 12px;margin:8px 0 0}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.res{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;margin-top:20px}
+.dial{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.dial svg{width:100%;max-width:290px;height:auto}
+#needle{transition:transform .8s cubic-bezier(.3,1.4,.5,1);transform-origin:150px 150px}
+.sum{display:flex;flex-direction:column;gap:12px}
+.claim{font-size:18px;font-weight:600;border-left:3px solid var(--brand);padding-left:12px}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:999px;background:var(--sf2);color:var(--mut)}
+.prog{height:8px;background:var(--sf2);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .4s}
+.verdict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.verdict button{min-height:44px;background:var(--sf2);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:600 15px Inter,sans-serif;cursor:pointer}
+.verdict button:disabled{opacity:.45;cursor:not-allowed}
+.verdict button.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 18%,var(--sf2))}
+.reveal{background:var(--sf2);border-radius:12px;padding:12px 14px;font-size:15px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.tile{border-top:4px solid var(--c)}
+.tile h3{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--c)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--line);margin-left:6px}
+.tl li:last-child{border-color:transparent;padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--sf)}
+.tl b{display:block;font-family:"JetBrains Mono",monospace;font-size:14px}
+.src{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.src li{background:var(--sf2);border-radius:12px;padding:10px 12px}
+.src small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.trick{display:grid;gap:4px;background:var(--sf2);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--ink);border-radius:4px;padding:0 3px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border:0}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.chk em{font-style:normal;font:700 12px "JetBrains Mono",monospace;color:var(--mut);display:block}
+.how{margin-top:12px;font-size:14px;color:var(--mut)}
+.how a{color:var(--green)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lex .card{border-top:4px solid var(--c)}
+.lex svg{width:44px;height:44px;margin-bottom:8px}
+.lex dl{margin:10px 0 0;font-size:15px}
+.lex dt{font:700 13px "JetBrains Mono",monospace;color:var(--c);margin-top:8px}
+.lex dd{margin:2px 0 0}
+.steps{counter-reset:s;display:grid;gap:12px;max-width:780px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;cursor:pointer}
+.step .n{font:800 30px "JetBrains Mono",monospace;color:var(--brand)}
+.step input{width:24px;height:24px;accent-color:var(--brand)}
+.step.done{opacity:.6}
+.post{background:var(--sf2);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:620px}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--c,var(--red));display:grid;place-items:center;color:#fff;font-weight:700}
+.ph{margin-top:10px;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:16/8;background:#33475b}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph span{position:absolute;left:10px;bottom:8px;background:#000a;color:#fff;font-size:13px;padding:2px 8px;border-radius:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;max-width:620px}
+.opts button{min-height:48px;text-align:left;padding:10px 14px;background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:600 15px Inter,sans-serif;cursor:pointer}
+.opts button.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--sf))}
+.opts button.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--sf))}
+.fb{max-width:620px;margin-top:14px}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
+.score{font:800 56px "JetBrains Mono",monospace;color:var(--brand)}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.res,.bento{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.grid4,.opts{grid-template-columns:minmax(0,1fr)}nav a{padding:7px 9px;font-size:14px}.step{grid-template-columns:40px minmax(0,1fr) auto}.step .n{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#needle,.prog i{transition:none}}
+</style>
+
+</head><body>
+<header><div class="wrap bar">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="var(--brand)" stroke-width="2"/><path d="M13 4l3.5 9H9.5z" fill="var(--red)"/><path d="M13 22l-3.5-9h7z" fill="var(--mut)"/></svg>Faktencheck-Kompass</div>
+  <nav><a href="#pruefen" data-v="pruefen">Prüfen</a><a href="#tricks" data-v="tricks">Tricks</a><a href="#checkliste" data-v="checkliste">Checkliste</a><a href="#ueben" data-v="ueben">Üben</a></nav>
+  <div class="theme" role="group" aria-label="Farbschema"><button data-t="dark">☾ Dunkel</button><button data-t="light">☀ Hell</button><button data-t="auto">◐ Auto</button></div>
+</div></header>
+
+<main class="wrap">
+<section id="v-pruefen">
+  <h1>Erst prüfen, dann glauben</h1>
+  <p class="lead">Füge einen Link, einen Text, eine Behauptung oder einen Screenshot ein. Du bekommst kein „wahr“ oder „falsch“. Der Kompass zeigt dir, was du noch prüfen solltest.</p>
+  <div class="card" id="drop">
+    <label for="inp" class="mono" style="font-size:14px">Link, Text oder Behauptung</label>
+    <textarea id="inp" placeholder="z. B. https://… oder „Forscher beweisen: …“"></textarea>
+    <div id="shotBox" hidden>
+      <div class="shot" id="shotEmpty"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="22" height="18" rx="3"/><circle cx="10" cy="12" r="2.5"/><path d="M3 20l7-6 5 4 4-3 6 5"/></svg><span><b>Screenshot hinzufügen</b><br><span class="note">Antippen, hineinziehen oder mit Strg+V einfügen</span></span><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+      <div class="shot full" id="shotFull" hidden><img id="thumb" alt="Dein Screenshot"><span id="shotName" class="note"></span><button class="ghost" id="shotDel">Entfernen</button></div>
+    </div>
+    <div class="row"><button class="btn" id="go">Prüfen</button><button class="ghost" id="stop" hidden>Stopp</button><span class="note" id="status"></span></div>
+    <div class="row"><span class="note">Beispiele:</span><span id="ex" class="row" style="margin:0"></span></div>
+    <p class="note" id="aiNote" style="margin:12px 0 0"></p>
+  </div>
+  <div id="out"></div>
+</section>
+
+<section id="v-tricks" hidden>
+  <h1>8 Tricks, die du kennen solltest</h1>
+  <p class="lead">Fakes arbeiten fast immer mit denselben Mustern. Wer die Muster kennt, fällt seltener darauf herein.</p>
+  <div class="grid4 lex" id="lex"></div>
+</section>
+
+<section id="v-checkliste" hidden>
+  <h1>Bevor du teilst: 6 Schritte</h1>
+  <p class="lead">Dauert meist weniger als 2 Minuten. Deine Haken bleiben gespeichert.</p>
+  <div class="steps" id="steps"></div>
+  <div class="row"><button class="ghost" id="resetSteps">Haken zurücksetzen</button></div>
+</section>
+
+<section id="v-ueben" hidden>
+  <h1>Finde den Trick</h1>
+  <p class="lead">Alle Posts sind erfunden und nur zum Üben gemacht.</p>
+  <div class="quiz"><div id="q"></div><aside class="card"><div class="note">Punkte</div><div class="score" id="pts">0</div><div class="note" id="best"></div><div class="prog" style="margin-top:12px"><i id="qprog" style="width:0"></i></div><div class="row"><button class="ghost" id="restart">Neu starten</button></div></aside></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('fk-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fk-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* Theme */
+function setTheme(t){if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;document.querySelectorAll('.theme button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));store.set('theme',t)}
+document.querySelectorAll('.theme button').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+setTheme(store.get('theme','auto'));
+
+/* Tricks */
+const TRICKS={
+ bild:{n:'Bild aus dem Zusammenhang',c:'--blue',i:'<rect x="6" y="10" width="32" height="24" rx="3"/><path d="M6 30l10-10 8 8 5-5 9 9"/><circle cx="30" cy="17" r="3"/>',z:'Ein echtes Foto, aber von einem anderen Ort oder aus einem anderen Jahr.',e:'Bildrückwärtssuche: Wann und wo tauchte das Bild zuerst auf?'},
+ statistik:{n:'Verzerrte Statistik',c:'--gold',i:'<path d="M8 36V8M8 36h30"/><path d="M14 30l7-4 6 2 9-16"/>',z:'Große Prozentzahlen ohne Grundwert, abgeschnittene Achsen, ausgewählter Zeitraum.',e:'Fragen: Von wie viel auf wie viel? Welcher Zeitraum? Wer hat gezählt?'},
+ zitat:{n:'Fake-Zitat',c:'--red',i:'<path d="M10 14h10v10l-5 8M24 14h10v10l-5 8"/>',z:'Kluger Satz plus berühmter Name, aber ohne Fundstelle.',e:'Original suchen: Buch, Rede, Interview mit Datum. Kein Beleg heißt: nicht verwenden.'},
+ experte:{n:'Falscher Experte',c:'--green',i:'<circle cx="22" cy="14" r="6"/><path d="M10 38c0-8 5-12 12-12s12 4 12 12"/><path d="M30 8l6-4"/>',z:'Titel klingt wichtig, aber passt nicht zum Thema.',e:'Prüfen: Forscht die Person wirklich auf diesem Gebiet? Was sagen andere Fachleute?'},
+ gefuehl:{n:'Gefühlsfalle',c:'--red',i:'<path d="M22 6l18 32H4z"/><path d="M22 18v9M22 31v1"/>',z:'GROSSBUCHSTABEN, viele !!!, Wut, Angst, „Teilen bevor es gelöscht wird“.',e:'Wenn du dich stark aufregst: kurz warten. Starke Gefühle machen schnell und unvorsichtig.'},
+ rosinen:{n:'Rosinenpicken',c:'--gold',i:'<circle cx="14" cy="26" r="5"/><circle cx="26" cy="22" r="5"/><circle cx="32" cy="32" r="5"/><path d="M26 17V7"/>',z:'Nur die eine Studie oder der eine Fall, der passt. Der Rest fehlt.',e:'Nach Übersichten suchen: Was sagen viele Studien zusammen?'},
+ ursache:{n:'Falsche Ursache',c:'--blue',i:'<circle cx="11" cy="22" r="6"/><circle cx="33" cy="22" r="6"/><path d="M18 22h8M23 18l4 4-4 4"/>',z:'Zwei Dinge passieren gleichzeitig, also soll das eine das andere verursachen.',e:'Fragen: Gibt es einen dritten Grund? Ist der Zusammenhang belegt oder nur geraten?'},
+ seite:{n:'Nachgemachte Seite',c:'--green',i:'<rect x="5" y="8" width="34" height="28" rx="3"/><path d="M5 15h34M10 11.5h2M15 11.5h2"/><path d="M12 24h20M12 29h12"/>',z:'Logo und Aufbau wie eine bekannte Zeitung, aber eine fremde Adresse.',e:'Adresse genau lesen, Impressum ansehen, die Meldung auf der echten Seite suchen.'}
+};
+$('#lex').innerHTML=Object.values(TRICKS).map(t=>`<div class="card" style="--c:var(${t.c})"><svg viewBox="0 0 44 44" fill="none" stroke="var(${t.c})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${t.i}</svg><h3>${t.n}</h3><dl><dt>So erkennst du ihn</dt><dd>${t.z}</dd><dt>Das hilft</dt><dd>${t.e}</dd></dl></div>`).join('');
+
+/* Checklist */
+const STEPS=[['Innehalten','Welches Gefühl löst das in mir aus? Wut und Angst sind Warnzeichen.'],['Wer sagt das?','Absender ansehen: Name, Profil, Impressum, Webadresse.'],['Original finden','Woher stammt Bild, Zitat oder Zahl ursprünglich, und von wann?'],['Gegenlesen','Was berichten zwei unabhängige, seriöse Quellen?'],['Zahlen und Zitate nachrechnen','Grundwert, Zeitraum, Fundstelle prüfen.'],['Dann entscheiden','Nur teilen, wenn du es erklären kannst. Sonst: nicht teilen.']];
+let done=store.get('steps',[]);
+function drawSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>`<label class="card step ${done.includes(i)?'done':''}"><span class="n">${i+1}</span><span><h3>${s[0]}</h3><span class="note">${s[1]}</span></span><input type="checkbox" data-i="${i}" ${done.includes(i)?'checked':''} aria-label="${s[0]} erledigt"></label>`).join('');
+ document.querySelectorAll('#steps input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;done=c.checked?[...done,i]:done.filter(x=>x!==i);store.set('steps',done);drawSteps()})}
+drawSteps();$('#resetSteps').onclick=()=>{done=[];store.set('steps',done);drawSteps()};
+
+/* Check questions: 2 per direction */
+const DIRS=[{k:'Herkunft',c:'--blue'},{k:'Quellen',c:'--green'},{k:'Tricks',c:'--red'},{k:'Ich',c:'--gold'}];
+const QS=[[0,'Ich weiß, wer es zuerst veröffentlicht hat.'],[0,'Ich kenne Datum und Ort des Originals.'],[1,'Ich habe zwei unabhängige seriöse Quellen gelesen.'],[1,'Ich habe geprüft, ob sie dasselbe sagen.'],[2,'Ich habe die Warnsignale angesehen.'],[2,'Ich weiß, welcher Trick hier wirken könnte.'],[3,'Ich habe kurz innegehalten, statt sofort zu teilen.'],[3,'Ich kann in einem Satz sagen, was genau behauptet wird.']];
+const VERD=['Gut belegt','Unklar','Irreführend','Erfunden'];
+
+/* Cases */
+const CASES=[
+ {label:'Flut-Foto',kind:'Erfundener Übungsfall',text:'Dieses Foto zeigt die Überschwemmung in unserer Stadt GESTERN!!! Die Medien schweigen. Teilen, bevor es gelöscht wird!',
+  claim:'Ein Foto soll eine Überschwemmung von gestern in der eigenen Stadt zeigen.',
+  origin:[['2019','Foto erscheint in einem Bericht über ein Hochwasser in einem anderen Land.'],['2021','Dasselbe Foto taucht mit anderer Bildunterschrift erneut auf.'],['Gestern','Ein Konto ohne Namen postet es mit neuem Ort. Tausende teilen es.']],
+  src:[['Bildrückwärtssuche','Findet das Foto schon Jahre vorher, mit anderem Ort.'],['Örtlicher Wetterdienst','Meldet für gestern keinen Starkregen in der Stadt.'],['Lokalzeitung','Berichtet über kein Hochwasser. „Die Medien schweigen“ stimmt also nicht: Es gab nichts zu melden.']],
+  tricks:[['bild','„Dieses Foto zeigt … GESTERN“'],['gefuehl','„Teilen, bevor es gelöscht wird!“'],['gefuehl','„Die Medien schweigen“']],
+  fact:'Irreführend',why:'Das Foto ist echt, aber alt und von woanders. Die Behauptung dazu ist falsch.'},
+ {label:'300 % mehr Unfälle',kind:'Erfundener Übungsfall',text:'SCHOCK: Unfälle mit Lastenrädern um 300 % gestiegen! Eine Studie beweist, wie gefährlich sie sind.',
+  claim:'Unfälle mit Lastenrädern sollen um 300 % gestiegen sein.',
+  origin:[['März','Stadtbericht: 2 Unfälle im Vorjahr, 8 Unfälle in diesem Jahr. Lastenräder in der Stadt: verfünffacht.'],['April','Ein Blog macht daraus „300 % mehr Unfälle“ und lässt den Rest weg.'],['Heute','Der Satz wird geteilt, die Zahlen dazu fehlen.']],
+  src:[['Stadtbericht (Original)','Von 2 auf 8 Fälle. Pro Rad gerechnet ist es sogar seltener geworden.'],['Statistikamt','Rät: Prozentangaben bei sehr kleinen Zahlen immer mit Grundwert nennen.']],
+  tricks:[['statistik','„um 300 % gestiegen“ ohne Grundwert'],['ursache','Mehr Räder erklären mehr Unfälle; „gefährlich“ folgt daraus nicht'],['gefuehl','„SCHOCK“']],
+  fact:'Irreführend',why:'Die Zahl stimmt rechnerisch, verschweigt aber den kleinen Grundwert und die vielen neuen Räder.'},
+ {label:'Einstein-Zitat',kind:'Echtes Beispiel',text:'Einstein sagte: „Die Definition von Wahnsinn ist, immer wieder das Gleiche zu tun und andere Ergebnisse zu erwarten.“',
+  claim:'Albert Einstein soll diesen Satz gesagt haben.',
+  origin:[['bis 1955','In Einsteins Schriften, Briefen und Reden ist der Satz nicht belegt.'],['1980er','Frühe Fundstellen in Selbsthilfe-Literatur, ohne Einstein.'],['später','Der berühmte Name wird angehängt. So verbreitet sich der Satz schneller.']],
+  src:[['Zitatsammlungen zu Einstein','Führen den Satz unter „wohl nicht von Einstein“.'],['Zitat-Prüfseiten','Finden keine Quelle aus Einsteins Lebenszeit.']],
+  tricks:[['zitat','„Einstein sagte“ ohne Fundstelle']],
+  fact:'Erfunden',why:'Der Satz mag klug klingen, aber Einstein hat ihn nach allem, was belegt ist, nicht gesagt.'}
+];
+$('#ex').innerHTML=CASES.map((c,i)=>`<button class="ghost" data-i="${i}">${c.label}</button>`).join('');
+document.querySelectorAll('#ex button').forEach(b=>b.onclick=()=>{const c=CASES[b.dataset.i];$('#inp').value=c.text;render(c)});
+
+/* Free-text analysis: only warning signals, no verdict */
+const STOP=new Set('der die das und ist sind ein eine einer zu in im von mit auf für nicht es sie er wir ich du dass den dem des bei aus wie auch noch nur so hat haben wird werden diese dieser dieses jetzt alle man'.split(' '));
+function analyse(t){
+ const tr=[],hit=(k,m)=>tr.push([k,m]);
+ const url=t.match(/https?:\/\/[^\s]+|\b[\w-]+(\.[\w-]+)+\.[a-z]{2,}\b/i);
+ if((t.match(/\b[A-ZÄÖÜ]{4,}\b/g)||[]).length)hit('gefuehl','Wörter in GROSSBUCHSTABEN');
+ if(/!{2,}/.test(t))hit('gefuehl','Mehrere Ausrufezeichen');
+ const urg=t.match(/teil(t|en)[^.!?]*(bevor|schnell)|gelöscht|medien schweigen|wollen nicht, dass/i);if(urg)hit('gefuehl','„'+urg[0]+'“');
+ const pc=t.match(/\d+[.,]?\d*\s?(%|prozent)/i);if(pc)hit('statistik','„'+pc[0]+'“: Grundwert und Zeitraum fehlen?');
+ if(/studie|forscher|wissenschaftler|experte|arzt|professor/i.test(t))hit('experte','Beruft sich auf Fachleute: Wer genau, und passt das Fachgebiet?');
+ const q=t.match(/(\w+)\s+(sagte|meinte|schrieb)|[„"«][^“"»]{8,}[“"»]/i);if(q)hit('zitat','Zitat: Gibt es eine Fundstelle mit Datum?');
+ if(/foto|bild|video|aufnahme/i.test(t))hit('bild','Bild oder Video: Wann und wo entstand es?');
+ if(/\b(immer|nie|alle|jeder|niemand)\b/i.test(t))hit('rosinen','Absolute Wörter wie „alle“ oder „nie“');
+ if(/\b(wegen|deshalb|verursacht|führt zu|schuld)\b/i.test(t))hit('ursache','Behauptet eine Ursache: Ist sie belegt?');
+ let origin=[['Schritt 1','Wer hat es geteilt? Profil und Name ansehen.'],['Schritt 2','Nach dem ersten Auftauchen suchen: Suchmaschine nach Datum sortieren.'],['Schritt 3','Bei Bildern: Bildrückwärtssuche nutzen.']];
+ if(url){let d=url[0].replace(/^https?:\/\//,'').split('/')[0].toLowerCase();origin.unshift(['Adresse',d]);
+  if(/-(news|info|aktuell|online)|\.(info|xyz|top|click|buzz)$/.test(d)||d.split('.').length>3)hit('seite','Adresse „'+d+'“ wirkt ungewöhnlich');
+  else tr.push(['seite','Adresse „'+d+'“: Impressum prüfen und mit der echten Seite vergleichen'])}
+ const kw=[...new Set((t.replace(/https?:\/\/\S+/g,'').toLowerCase().match(/[a-zäöüß0-9]{4,}/g)||[]).filter(w=>!STOP.has(w)))].slice(0,6).join(' ');
+ return {kind:'Deine Eingabe',free:true,claim:t.length>180?t.slice(0,180)+'…':t,origin,tricks:tr,kw};
+}
+
+let state={};
+function render(c){
+ state={c,checks:store.get('chk:'+c.claim,[]),v:null};
+ const src=c.src||[['Faktencheck-Redaktionen','Suche nach: '+(c.kw||'Stichwort')+' faktencheck'],['Amtliche Stellen','Behörden, Statistikämter, Gerichte veröffentlichen Originalzahlen.'],['Originalquelle','Studie, Rede oder Bericht selbst lesen, nicht nur die Zusammenfassung.']];
+ const srcHTML=`<ul class="src">${src.map(s=>`<li><small>${esc(s[0])}</small>${esc(s[1])}</li>`).join('')}</ul>`+(c.free
+  ?`<p class="how"><a href="https://duckduckgo.com/?q=${encodeURIComponent((c.kw||'')+' faktencheck')}" target="_blank" rel="noopener">Selbst suchen ↗</a>${c.ai?' · Claude hat diese Quellen nicht live geprüft. Das ist dein Teil.':' · Echte Quellensuche ist hier nicht angebunden.'}</p>`
+  :`<p class="how">Selbst finden: Suche mit dem Kern der Behauptung plus „Faktencheck“, oder Bildrückwärtssuche.</p>`);
+ const trHTML=c.tricks.length?c.tricks.map(([k,m,w])=>`<div class="trick"><b>${TRICKS[k].n}</b><span><mark>${esc(m)}</mark></span><span class="note">${esc(w||TRICKS[k].e)}</span></div>`).join(''):'<p class="note">Keine typischen Warnsignale gefunden. Das heißt nicht, dass es stimmt: Herkunft und Quellen trotzdem prüfen.</p>';
+ const readHTML=c.read?`<details class="read"><summary>Was Claude im Screenshot gelesen hat</summary><p>${esc(c.read)}</p></details>`:'';
+ $('#out').innerHTML=`<div class="res">
+  <div class="card dial"><svg viewBox="0 0 300 300" aria-label="Prüf-Kompass">${dialSVG()}</svg><div class="note" id="dnote"></div></div>
+  <div class="card sum"><span class="tag">${c.kind}</span><div class="claim">${esc(c.claim)}</div>${readHTML}
+   <div><div class="row" style="margin:0 0 6px;justify-content:space-between"><b class="mono" style="font-size:14px">Dein Prüfstand</b><span class="note" id="cnt"></span></div><div class="prog"><i id="bar"></i></div></div>
+   <div><b class="mono" style="font-size:14px">Dein Urteil</b><p class="note" id="vhint" style="margin:4px 0 8px"></p><div class="verdict">${VERD.map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div></div>
+   <div id="rev"></div></div></div>
+ <div class="bento">
+  <div class="card tile" style="--c:var(--blue)"><h3>N · Herkunft</h3><ul class="tl">${c.origin.map(o=>`<li><b>${esc(o[0])}</b>${esc(o[1])}</li>`).join('')}</ul></div>
+  <div class="card tile" style="--c:var(--green)"><h3>O · Seriöse Quellen</h3>${srcHTML}</div>
+  <div class="card tile" style="--c:var(--red)"><h3>S · Tricks und Warnsignale</h3>${trHTML}</div>
+  <div class="card tile" style="--c:var(--gold)"><h3>W · Selbst prüfen</h3>${QS.map((q,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${state.checks.includes(i)?'checked':''}><span><em>${DIRS[q[0]].k}</em>${q[1]}</span></label>`).join('')}</div>
+ </div>`;
+ document.querySelectorAll('.chk input').forEach(x=>x.onchange=()=>{const i=+x.dataset.i;state.checks=x.checked?[...state.checks,i]:state.checks.filter(y=>y!==i);store.set('chk:'+c.claim,state.checks);update()});
+ document.querySelectorAll('.verdict button').forEach(b=>b.onclick=()=>{state.v=b.dataset.v;update()});
+ update();
+}
+function arc(i,r1,r2){const a0=(i*90-135)*Math.PI/180,a1=a0+Math.PI/2-.06,P=(r,a)=>`${150+r*Math.cos(a)},${150+r*Math.sin(a)}`;return `M${P(r2,a0+.03)}A${r2},${r2} 0 0 1 ${P(r2,a1)}L${P(r1,a1)}A${r1},${r1} 0 0 0 ${P(r1,a0+.03)}Z`}
+function dialSVG(){
+ const L=['N','O','S','W'];
+ let s=`<circle cx="150" cy="150" r="142" fill="var(--sf2)" stroke="var(--line)"/>`;
+ for(let i=0;i<4;i++)s+=`<path d="${arc(i,72,128)}" fill="var(${DIRS[i].c})" opacity=".12"/><path id="f${i}" d="${arc(i,72,128)}" fill="var(${DIRS[i].c})" opacity="0"/>`;
+ for(let i=0;i<72;i++){const a=i*5*Math.PI/180,r=i%18?136:131;s+=`<line x1="${150+r*Math.sin(a)}" y1="${150-r*Math.cos(a)}" x2="${150+140*Math.sin(a)}" y2="${150-140*Math.cos(a)}" stroke="var(--mut)" stroke-width="${i%18?1:2}"/>`}
+ [[150,104],[198,155],[150,206],[102,155]].forEach((p,i)=>s+=`<text x="${p[0]}" y="${p[1]}" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="20" fill="var(--ink)">${L[i]}</text><text x="${p[0]}" y="${p[1]+(i===0?-18:16)}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--mut)">${DIRS[i].k}</text>`);
+ return s+`<g id="needle"><path d="M150 40l9 110h-18z" fill="var(--red)"/><path d="M150 260l-9-110h18z" fill="var(--mut)"/><circle cx="150" cy="150" r="10" fill="var(--sf)" stroke="var(--ink)" stroke-width="3"/></g>`;
+}
+function update(){
+ const ch=state.checks,per=DIRS.map((_,d)=>QS.filter((q,i)=>q[0]===d&&ch.includes(i)).length);
+ per.forEach((n,i)=>{const f=$('#f'+i);if(f)f.setAttribute('opacity',[0,.5,1][n])});
+ const low=per.indexOf(Math.min(...per)),allDone=ch.length===8;
+ $('#needle').style.transform=`rotate(${allDone?0:low*90}deg)`;
+ $('#dnote').textContent=allDone?'Alle Richtungen geprüft. Gut gemacht!':`Die Nadel zeigt: Prüfe als Nächstes „${DIRS[low].k}“.`;
+ $('#cnt').textContent=ch.length+' von 8';$('#bar').style.width=ch.length/8*100+'%';
+ const open=ch.length>=4;
+ document.querySelectorAll('.verdict button').forEach(b=>{b.disabled=!open;b.classList.toggle('on',b.dataset.v===state.v)});
+ $('#vhint').textContent=open?'Wie schätzt du es jetzt ein?':`Erst ab 4 Prüfschritten. Noch ${4-ch.length}.`;
+ const c=state.c,r=$('#rev');
+ if(!state.v||!open){r.innerHTML='';return}
+ r.innerHTML=c.free?`<div class="reveal">Du sagst: <b>${state.v}</b>. Vergleiche jetzt mit einer Faktencheck-Redaktion. Stimmt ihr überein? Wenn nicht: Welche Richtung hast du anders gesehen?</div>`
+  :`<div class="reveal">Du sagst: <b>${state.v}</b>. Faktenchecker sagen: <b>${c.fact}</b>. ${state.v===c.fact?'Gleiche Einschätzung.':'Andere Einschätzung, schau dir die Herkunft noch einmal an.'}<br>${c.why}</div>`;
+}
+/* Screenshot + Claude */
+let sample=null,canImg=false,shot=null,ctl=null;
+const status=(h)=>{$('#status').innerHTML=h};
+function setShot(f){
+ if(f&&!/^image\/(png|jpeg|webp|gif)$/.test(f.type)){status('Bitte ein Bild als PNG, JPG, WebP oder GIF wählen.');return}
+ shot=f||null;$('#shotEmpty').hidden=!!shot;$('#shotFull').hidden=!shot;
+ if(shot){const u=URL.createObjectURL(shot);$('#thumb').src=u;$('#shotName').textContent=shot.name||'Eingefügter Screenshot';status('')}
+}
+$('#file').onchange=e=>{setShot(e.target.files[0]);e.target.value=''};
+$('#shotDel').onclick=()=>setShot(null);
+const drop=$('#drop');
+drop.addEventListener('dragover',e=>{if(!canImg)return;e.preventDefault();drop.classList.add('over')});
+drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+drop.addEventListener('drop',e=>{if(!canImg)return;e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f)setShot(f)});
+document.addEventListener('paste',e=>{if(!canImg||$('#v-pruefen').hidden)return;const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();setShot(it.getAsFile())}});
+
+(async()=>{
+ try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}
+ if(!sample){$('#aiNote').textContent='Hier ist Claude nicht verfügbar. Die App prüft deinen Text nur auf einfache Warnsignale.';return}
+ try{const L=await sample.limits();canImg=!!L.images}catch(e){canImg=false}
+ $('#shotBox').hidden=!canImg;
+ $('#aiNote').textContent='Claude liest deinen Text'+(canImg?' oder Screenshot':'')+' und zeigt Warnsignale und Prüfwege. Claude gibt kein Urteil ab und sucht nicht live im Internet. Beim ersten Mal fragt die App um Erlaubnis.';
+})();
+
+const KEYS=Object.keys(TRICKS);
+function prompt(t,hasImg){return `Du hilfst in der Lern-App „Faktencheck-Kompass“. Menschen sollen lernen, Behauptungen SELBST zu prüfen.
+Regeln:
+- Gib KEIN Urteil wie wahr/falsch ab.
+- Du kannst nicht im Internet suchen. Erfinde keine Fakten, Daten, Studien, Artikel oder Prüfergebnisse. Beschreibe nur, was im Material steht oder sichtbar ist, und wie man es prüft.
+- Einfache deutsche Sprache, kurze Sätze, du-Form.
+${hasImg?'- Ein Screenshot ist angehängt (z. B. ein Social-Media-Post). Lies Text, Absender, sichtbares Datum, Zahlen, Diagramme und beschreibe kurz das Bild.\n':''}Antworte NUR mit diesem JSON:
+{"claim":"die Kernbehauptung in einem Satz","read":"${hasImg?'der im Screenshot gelesene Text plus 1 Satz Bildbeschreibung':''}","origin":[["Stichwort","was über Absender, Datum oder Herkunft sichtbar ist, oder ein konkreter Schritt, um die Herkunft zu finden"]],"sources":[["Art der Quelle","wo genau man nachsehen sollte und worauf man achten muss"]],"tricks":[{"key":"einer von: ${KEYS.join(', ')}","evidence":"kurzes wörtliches Zitat oder sichtbares Detail","why":"warum das ein Warnsignal ist, 1 Satz"}],"search":"3 bis 6 Suchwörter"}
+origin: 2 bis 4 Einträge. sources: 2 bis 4 Einträge. tricks: nur echte Warnsignale, auch leer erlaubt.
+Material:
+${t||'(nur Screenshot)'}`}
+
+$('#go').onclick=async()=>{
+ const t=$('#inp').value.trim();
+ if(!t&&!shot){$('#inp').focus();status('Bitte Text, Link oder Screenshot einfügen.');return}
+ const m=!shot&&CASES.find(c=>c.text===t);if(m){render(m);return}
+ if(!sample){render(analyse(t));return}
+ ctl=new AbortController();$('#go').disabled=true;$('#stop').hidden=false;
+ status('<span class="spin"></span>Claude liest '+(shot?'den Screenshot':'den Text')+'…');
+ try{
+  const opt={signal:ctl.signal,modelTier:'default'};if(shot)opt.images=[shot];
+  const r=await sample.json(prompt(t.slice(0,6000),!!shot),opt);
+  const arr=(a,n)=>(Array.isArray(a)?a:[]).filter(x=>Array.isArray(x)&&x[1]).slice(0,n).map(x=>[String(x[0]||''),String(x[1])]);
+  const c={ai:true,free:true,kind:shot?'Screenshot · von Claude gelesen':'Von Claude gelesen',
+   claim:String(r.claim||t||'Behauptung aus dem Screenshot').slice(0,300),read:shot?String(r.read||''):'',
+   origin:arr(r.origin,4),src:arr(r.sources,4),kw:String(r.search||'').slice(0,80),
+   tricks:(Array.isArray(r.tricks)?r.tricks:[]).filter(x=>x&&TRICKS[x.key]).slice(0,6).map(x=>[x.key,String(x.evidence||''),String(x.why||'')])};
+  if(!c.origin.length)c.origin=analyse(t).origin;
+  render(c);status('');
+ }catch(e){
+  const msg={cancelled:'',not_granted:'Ohne Erlaubnis prüft die App nur einfache Warnsignale.',rate_limited:'Gerade zu viele Anfragen. Bitte später noch einmal.',image_rejected:'Dieses Bild geht nicht. Bitte einen anderen Screenshot wählen.',refused:'Claude konnte das nicht bearbeiten.',invalid_json:'Die Antwort war unvollständig. Bitte noch einmal tippen.',session_expired:'Bitte neu anmelden.'}[e?.code];
+  status(msg??'Es gab ein Problem. Bitte noch einmal versuchen.');
+  if(['not_granted','sampling_disabled','capability_disabled','not_declared'].includes(e?.code)){sample=null;$('#shotBox').hidden=true;canImg=false;if(t)render(analyse(t))}
+ }finally{$('#go').disabled=false;$('#stop').hidden=true}
+};
+$('#stop').onclick=()=>ctl?.abort();
+
+/* Quiz */
+const PH={flut:'<rect width="400" height="200" fill="#5d7486"/><rect y="120" width="400" height="80" fill="#3c5a6e"/><path d="M0 120h60v-50h40v50h30v-70h50v70h40v-40h50v40h130" fill="#22313d"/><path d="M0 140q50-10 100 0t100 0 100 0 100 0v60H0z" fill="#6f93ab" opacity=".7"/>',chart:'<rect width="400" height="200" fill="#f2f4f7"/><path d="M40 170h330M40 20v150" stroke="#333" stroke-width="2"/><text x="10" y="30" font-size="12" fill="#333">51 %</text><text x="10" y="168" font-size="12" fill="#333">49 %</text><rect x="90" y="140" width="80" height="30" fill="#888"/><rect x="230" y="30" width="80" height="140" fill="#e53935"/>'};
+const QZ=[
+ {h:'@wahrheit_jetzt24',t:'Hier seht ihr das Chaos von HEUTE MORGEN am Hauptbahnhof!!',ph:'flut',cap:'Foto ohne Datum',a:'bild',x:'Ein Foto ohne Datum und Ort kann alt sein. Bildrückwärtssuche hilft.'},
+ {h:'Partei-Fanseite',t:'Unser Plan hat MASSIV mehr Zustimmung als der Plan der anderen!',ph:'chart',cap:'Balken: 51 % gegen 49 %',a:'statistik',x:'Die Achse beginnt bei 49 %. So wirken 2 Punkte Unterschied riesig.'},
+ {h:'Weisheiten_täglich',t:'„Wer kämpft, kann verlieren. Wer nicht kämpft, hat schon verloren.“ – Goethe',a:'zitat',x:'Kein Werk, kein Jahr. Bei Zitaten immer die Fundstelle suchen.'},
+ {h:'GesundNews',t:'Ein bekannter Zahnarzt warnt: Das neue Klimagesetz zerstört die Wirtschaft.',a:'experte',x:'Ein Zahnarzt ist kein Wirtschaftsexperte. Titel passt nicht zum Thema.'},
+ {h:'@echte_infos',t:'SIE WOLLEN NICHT, DASS IHR DAS WISST! Teilt es, bevor es gelöscht wird!!!',a:'gefuehl',x:'Großbuchstaben und Druck zum schnellen Teilen sollen Nachdenken verhindern.'},
+ {h:'Ernährungsblog',t:'Eine Studie zeigt: Schokolade macht schlank! Endlich Klarheit.',a:'rosinen',x:'Eine einzelne Studie gegen viele andere. Nach Übersichtsarbeiten suchen.'},
+ {h:'Stadtgespräch',t:'Seit der neue Handymast steht, sind mehr Kinder krank. Zufall? Wohl kaum.',a:'ursache',x:'Gleichzeitig heißt nicht deshalb. Im Winter sind auch ohne Mast mehr Kinder krank.'},
+ {h:'tagesschau-aktuell.info',t:'EILMELDUNG: Bargeld wird ab nächstem Monat abgeschafft.',a:'seite',x:'Die Adresse ahmt einen bekannten Namen nach. Auf der echten Seite gegenprüfen.'}
+];
+let qi=0,pts=0,order=[];
+function startQ(){order=QZ.map((_,i)=>i).sort(()=>Math.random()-.5);qi=0;pts=0;showQ()}
+function showQ(){
+ $('#pts').textContent=pts;$('#best').textContent='Bestwert: '+store.get('best',0)+' von 8';$('#qprog').style.width=qi/8*100+'%';
+ if(qi>=8){const b=Math.max(pts,store.get('best',0));store.set('best',b);$('#best').textContent='Bestwert: '+b+' von 8';$('#q').innerHTML=`<div class="card"><h2>Geschafft: ${pts} von 8</h2><p class="lead">Fehler sind hier gut: Lies im Lexikon nach, welcher Trick dich erwischt hat.</p><a class="btn" href="#tricks" style="text-decoration:none;display:inline-block">Zum Tricks-Lexikon</a></div>`;return}
+ const p=QZ[order[qi]],keys=Object.keys(TRICKS),opts=[p.a,...keys.filter(k=>k!==p.a).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ $('#q').innerHTML=`<p class="mono note" style="margin:0 0 8px">Post ${qi+1} von 8</p><div class="post"><div class="who"><div class="av">${esc(p.h[0]==='@'?p.h[1]:p.h[0]).toUpperCase()}</div><b>${esc(p.h)}</b></div><div style="font-size:17px">${esc(p.t)}</div>${p.ph?`<div class="ph"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">${PH[p.ph]}</svg><span>${p.cap}</span></div>`:''}</div>
+ <h3 style="margin-top:18px">Welcher Trick steckt hier vor allem drin?</h3><div class="opts">${opts.map(k=>`<button data-k="${k}">${TRICKS[k].n}</button>`).join('')}</div><div id="fb"></div>`;
+ document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.k===p.a;if(ok)pts++;
+  document.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.k===p.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  $('#fb').innerHTML=`<div class="card fb"><b style="color:var(${ok?'--green':'--red'})">${ok?'Richtig!':'Nicht ganz.'}</b> ${p.x}<div class="row"><button class="btn" id="next">${qi<7?'Nächster Post':'Ergebnis'}</button></div></div>`;
+  $('#pts').textContent=pts;$('#next').onclick=()=>{qi++;showQ()};$('#next').focus()});
+}
+$('#restart').onclick=startQ;startQ();
+
+/* Routing */
+function route(){const v=(location.hash||'#pruefen').slice(1);const ok=['pruefen','tricks','checkliste','ueben'].includes(v)?v:'pruefen';
+ ['pruefen','tricks','checkliste','ueben'].forEach(x=>$('#v-'+x).hidden=x!==ok);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+
+$('#inp').value=CASES[0].text;render(CASES[0]);
+}
+</script>
+
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body></html>
